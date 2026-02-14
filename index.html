@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi Valentín 🦋</title>
+    <style>
+        :root {
+            --azul-claro: #e3f2fd;
+            --azul-fuerte: #1976d2;
+            --blanco: rgba(255, 255, 255, 0.95);
+        }
+
+        body {
+            background: linear-gradient(135deg, #b2ebf2, #e3f2fd);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Georgia', serif;
+            overflow-x: hidden;
+            padding-top: 20px;
+            transition: background-color 4s ease;
+        }
+
+        /* Contenedor Pregunta Inicial */
+        .container {
+            background: var(--blanco);
+            padding: 30px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            text-align: center;
+            z-index: 100;
+            margin-top: 25vh;
+        }
+
+        .buttons { margin-top: 30px; }
+        button {
+            padding: 15px 35px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s;
+        }
+        #siBtn { background: var(--azul-fuerte); color: white; }
+        #noBtn { background: #cfd8dc; color: #546e7a; position: relative; }
+
+        /* CARTA HORIZONTAL */
+        #cartaHorizontal {
+            display: none;
+            width: 85%;
+            max-width: 700px;
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            border-bottom: 4px solid var(--azul-fuerte);
+            margin-bottom: 50px;
+            opacity: 0;
+            transform: translateY(-30px);
+            transition: all 1.2s ease;
+            text-align: center;
+            z-index: 10;
+        }
+
+        /* CONTENEDOR FOTO */
+        #fotoWrapper {
+            display: none;
+            position: relative;
+            opacity: 0;
+            transition: opacity 1.5s ease;
+            z-index: 5;
+        }
+
+        .nuestra-foto {
+            width: 300px; /* Tamaño inicial */
+            height: 300px;
+            object-fit: cover;
+            border-radius: 20px;
+            border: 10px solid white;
+            box-shadow: 0 15px 45px rgba(0,0,0,0.15);
+            /* Transición de 4 segundos para la explosión */
+            transition: clip-path 4s ease-in-out, transform 4s ease-in-out, width 4s ease-in-out, height 4s ease-in-out;
+            clip-path: inset(0% 0% 0% 0% round 20px);
+        }
+
+        /* EXPLOSIÓN: CRECE AL TAMAÑO DE LA CARTA Y CAMBIA A CORAZÓN */
+        .explotar-corazon {
+            width: 85vw; /* Se ajusta al ancho de la carta */
+            max-width: 700px; /* El mismo max-width que la carta */
+            height: 600px; /* Proporción para el corazón */
+            transform: scale(1.1);
+            clip-path: path("M12,21.35L10.55,20.03C5.4,15.36 2,12.27 2,8.5C2,5.41 4.41,3 7.5,3C9.24,3 10.91,3.81 12,5.08C13.09,3.81 14.76,3 16.5,3C19.59,3 22,5.41 22,8.5C22,12.27 18.6,15.36 13.45,20.03L12,21.35Z");
+        }
+
+        /* Partículas */
+        .particle {
+            position: absolute;
+            pointer-events: none;
+            z-index: 100;
+            font-size: 25px;
+            animation: particle-fly 3s ease-out forwards;
+        }
+
+        @keyframes particle-fly {
+            0% { transform: translate(0,0) scale(1); opacity: 1; }
+            100% { transform: translate(var(--tx), var(--ty)) rotate(var(--tr)) scale(0); opacity: 0; }
+        }
+
+        .firma { display: block; margin-top: 15px; font-weight: bold; color: var(--azul-fuerte); }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="mainContainer">
+        <h1>¿Quieres ser mi San Valentín?</h1>
+        <div class="buttons">
+            <button id="siBtn" onclick="aceptar()">SÍ</button>
+            <button id="noBtn" onmouseover="moverBoton(this)">No</button>
+        </div>
+    </div>
+
+    <div id="cartaHorizontal">
+        <p style="font-style: italic; font-size: 1.1rem; color: #444; margin: 0; line-height: 1.6;">
+            "Hoy celebramos nuestro primer 14 de febrero juntos, y no puedo dejar de sentirme afortunado de tenerte a mi lado. 
+            Quiero que sepas que te quiero muchísimo y que eres increíblemente importante para mí. 
+            Gracias por aceptar ser mi valentín jajaja, me haces muy feliz. 
+            Te prometo que el próximo 14 de febrero estaremos juntitos."
+        </p>
+        <span class="firma">Con cariño para Katy ❤️</span>
+    </div>
+
+    <div id="fotoWrapper">
+        <img src="nuestra-foto.jpg.jpeg" id="laFoto" class="nuestra-foto" alt="Nosotros">
+    </div>
+
+    <script>
+        let escalaSi = 1;
+
+        function moverBoton(boton) {
+            const x = Math.random() * (window.innerWidth - boton.offsetWidth);
+            const y = Math.random() * (window.innerHeight - boton.offsetHeight);
+            boton.style.position = "absolute";
+            boton.style.left = x + "px";
+            boton.style.top = y + "px";
+            escalaSi += 0.4;
+            document.getElementById('siBtn').style.transform = `scale(${escalaSi})`;
+        }
+
+        function createParticle(x, y) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.innerHTML = ['❤️', '✨', '💙', '🦋'][Math.floor(Math.random() * 4)];
+            const angle = Math.random() * Math.PI * 2;
+            const dist = 200 + Math.random() * 300;
+            particle.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+            particle.style.setProperty('--ty', `${Math.sin(angle) * dist}px`);
+            particle.style.setProperty('--tr', `${Math.random() * 360}deg`);
+            particle.style.left = x + 'px';
+            particle.style.top = y + 'px';
+            document.body.appendChild(particle);
+            setTimeout(() => particle.remove(), 3000);
+        }
+
+        function aceptar() {
+            document.getElementById('mainContainer').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('mainContainer').style.display = 'none';
+                const carta = document.getElementById('cartaHorizontal');
+                const wrapper = document.getElementById('fotoWrapper');
+                carta.style.display = 'block';
+                wrapper.style.display = 'block';
+                
+                setTimeout(() => {
+                    carta.style.opacity = '1';
+                    carta.style.transform = 'translateY(0)';
+                    wrapper.style.opacity = '1';
+                }, 100);
+
+                // EXPLOSIÓN GRANDE A LOS 30 SEGUNDOS
+                setTimeout(() => {
+                    const foto = document.getElementById('laFoto');
+                    const rect = foto.getBoundingClientRect();
+                    const centerX = rect.left + rect.width / 2;
+                    const centerY = rect.top + rect.height / 2;
+
+                    // Lluvia de partículas
+                    let i = 0;
+                    const intervalo = setInterval(() => {
+                        createParticle(centerX, centerY);
+                        i++;
+                        if(i > 40) clearInterval(intervalo);
+                    }, 40);
+
+                    // La foto crece al tamaño de la carta y cambia de forma en 4 segundos
+                    foto.classList.add('explotar-corazon');
+                    document.body.style.backgroundColor = "#fce4ec"; 
+                }, 30000);
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
